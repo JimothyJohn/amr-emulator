@@ -7,10 +7,10 @@ members = ["packages/*"]
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
-    "httpx>=0.27",
-    "hypothesis>=6.170.14",
-    "ruff>=0.17.4",
-    "ty>=0.0.98",
+    "httpx>=0.29.0",
+    "hypothesis>=6.170.17",
+    "ruff>=0.17.6",
+    "ty>=0.0.112",
     "pytest-cov>=7.1.0",
     "openapi-python-client>=0.29.1",
     # Interop oracle for the embedded VDA 5050 MQTT broker: proves the
