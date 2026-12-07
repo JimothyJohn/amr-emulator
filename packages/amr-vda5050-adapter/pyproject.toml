@@ -8,7 +8,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = [
     "vda5050-emulator",
-    "httpx>=0.27",
+    "httpx>=0.29.0",
 ]
 
 [project.scripts]
