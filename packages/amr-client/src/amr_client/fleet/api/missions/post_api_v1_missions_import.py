@@ -26,7 +26,6 @@ def _get_kwargs(
         if not isinstance(body, Unset):
             _kwargs["files"] = body.to_multipart()
 
-        headers["Content-Type"] = "multipart/form-data; boundary=+++"
     if isinstance(body, PostApiV1MissionsImportJsonBody):
         if not isinstance(body, Unset):
             _kwargs["json"] = body.to_dict()
