@@ -27,10 +27,35 @@ REPO = Path(__file__).resolve().parent.parent
 CLIENT_SRC = REPO / "packages" / "amr-client" / "src" / "amr_client"
 
 
+def _httpx_templates(dest: Path) -> Path:
+    """Override templates that keep the generated SDK on ``httpx``.
+
+    openapi-python-client 0.30 switched its templates to the ``httpx2`` fork
+    with no config opt-out. Our public contract is ``httpx``: callers pass
+    ``httpx`` transports (``transport=httpx.ASGITransport(...)``) through
+    ``connect()`` to both discovery and the SDK, and an ``httpx2`` client
+    rejects them. So every installed template that names ``httpx2`` is copied
+    here with the module name swapped back; the rest fall through to the
+    generator's own. Derived from the installed generator on each run, so a
+    generator upgrade is picked up without re-vendoring anything.
+    """
+    import openapi_python_client
+
+    source = Path(openapi_python_client.__file__).parent / "templates"
+    for template in source.rglob("*.jinja"):
+        text = template.read_text()
+        if "httpx2" in text:
+            target = dest / template.relative_to(source)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(re.sub(r"\bhttpx2\b", "httpx", text))
+    return dest
+
+
 def _generate(spec_path: Path, package: str, out_dir: Path, extra_config: str = "") -> None:
     generator = shutil.which("openapi-python-client")
     if generator is None:
         raise RuntimeError("openapi-python-client not installed (uv sync --all-packages)")
+    templates = _httpx_templates(Path(tempfile.mkdtemp(prefix="amr-client-templates-")))
     with tempfile.NamedTemporaryFile("w", suffix=".yml", delete=False) as config:
         config.write(f"package_name_override: {package}\n")
         config.write(f"project_name_override: amr-client-{package}\n")
@@ -49,25 +74,33 @@ def _generate(spec_path: Path, package: str, out_dir: Path, extra_config: str = 
         config.write('  - "ruff format . --isolated --line-length 100"\n')
         config.write(extra_config)
         config_path = config.name
-    subprocess.run(  # noqa: S603 - fixed args; dev-group console script
-        [
-            generator,
-            "generate",
-            "--path",
-            str(spec_path),
-            "--meta",
-            "none",
-            "--config",
-            config_path,
-            "--output-path",
-            str(out_dir),
-            "--overwrite",
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    try:
+        subprocess.run(  # noqa: S603 - fixed args; dev-group console script
+            [
+                generator,
+                "generate",
+                "--path",
+                str(spec_path),
+                "--meta",
+                "none",
+                "--config",
+                config_path,
+                "--output-path",
+                str(out_dir),
+                "--overwrite",
+                "--custom-template-path",
+                str(templates),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        shutil.rmtree(templates, ignore_errors=True)
     shutil.rmtree(out_dir / ".ruff_cache", ignore_errors=True)
+    leaked = [p for p in out_dir.rglob("*.py") if re.search(r"\bhttpx2\b", p.read_text())]
+    if leaked:
+        raise RuntimeError(f"generated SDK still imports httpx2: {leaked[:5]}")
 
 
 def _norm(name: str) -> str:
