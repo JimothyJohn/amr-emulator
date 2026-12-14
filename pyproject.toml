@@ -10,7 +10,7 @@ dev = [
     "httpx>=0.29.0",
     "hypothesis>=6.170.42",
     "ruff>=0.17.7",
-    "ty>=0.0.98",
+    "ty>=1.4.0",
     "pytest-cov>=7.1.0",
     "openapi-python-client>=0.29.1",
     # Interop oracle for the embedded VDA 5050 MQTT broker: proves the
