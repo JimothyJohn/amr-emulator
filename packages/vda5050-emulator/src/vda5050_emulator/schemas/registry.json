@@ -123,6 +123,54 @@
    },
    "tag": "3.0.0",
    "upstream": "https://github.com/VDA5050/VDA5050"
+  },
+  "3.0.1": {
+   "commit": "903a7ef7962d2b61165e3d966ab36b12a0bf99e3",
+   "commit_date": "2026-12-02T23:40:38Z",
+   "files": {
+    "connection.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "a9910c66c786de2cfc175a17db614cef2700e68d9cf7efc45a29abf96b9caea3",
+     "vendored_sha256": "a9910c66c786de2cfc175a17db614cef2700e68d9cf7efc45a29abf96b9caea3"
+    },
+    "factsheet.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "8b21723cca2ece4c83be74a116df6a70fb8e841e65f9d0167066c96daf7b6338",
+     "vendored_sha256": "8b21723cca2ece4c83be74a116df6a70fb8e841e65f9d0167066c96daf7b6338"
+    },
+    "instantActions.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "f2c47de974ae9f829f824b561d22d317473a2b80abca8150b2173301ee1426e8",
+     "vendored_sha256": "f2c47de974ae9f829f824b561d22d317473a2b80abca8150b2173301ee1426e8"
+    },
+    "order.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "c7a042e69d2c0f1d0bd2f9b99725dc3ee319d061a82dea728cf003df4822ea16",
+     "vendored_sha256": "c7a042e69d2c0f1d0bd2f9b99725dc3ee319d061a82dea728cf003df4822ea16"
+    },
+    "responses.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "8804f21d9ddf9f3408f77b243b9f232de4e0747be3dcd6a3fd1740476ca3f9ec",
+     "vendored_sha256": "8804f21d9ddf9f3408f77b243b9f232de4e0747be3dcd6a3fd1740476ca3f9ec"
+    },
+    "state.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "add8c1652e68a92b7cf90cc4b80e6345a2da0a4a21cb87b8456c364cd98e81da",
+     "vendored_sha256": "add8c1652e68a92b7cf90cc4b80e6345a2da0a4a21cb87b8456c364cd98e81da"
+    },
+    "visualization.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "cbac761315d9252a683a5fb0369bf10d9e3712be039631711b0b28869c984d9b",
+     "vendored_sha256": "cbac761315d9252a683a5fb0369bf10d9e3712be039631711b0b28869c984d9b"
+    },
+    "zoneSet.schema.json": {
+     "trailing_commas_removed": 0,
+     "upstream_sha256": "05ee4bf50579e815b40861bc93d17fa8d6787bdacd20187e578634d79534906c",
+     "vendored_sha256": "05ee4bf50579e815b40861bc93d17fa8d6787bdacd20187e578634d79534906c"
+    }
+   },
+   "tag": "3.0.1",
+   "upstream": "https://github.com/VDA5050/VDA5050"
   }
  }
 }
